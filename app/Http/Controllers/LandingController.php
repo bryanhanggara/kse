@@ -71,28 +71,4 @@ class LandingController extends Controller
         $documents = Document::orderBy('sort_order')->get();
         return view('dokumen', compact('documents'));
     }
-
-    /**
-     * Absen Kegiatan
-     */
-    public function absen()
-    {
-        return view('absen');
-    }
-
-    /**
-     * Criticare Forum
-     */
-    public function forum()
-    {
-        return view('forum');
-    }
-
-    /**
-     * CritiCare (alias untuk forum)
-     */
-    public function criticare()
-    {
-        return view('forum');
-    }
 }

@@ -4,13 +4,15 @@
 
 @section('content')
     <!-- Program Kerja Section -->
-    <section class="proker-section">
+    <section class="proker-section deco">
+        <svg class="orn o-soft" style="width:120px;height:120px;right:-34px;top:40px;transform:rotate(14deg)" aria-hidden="true"><use href="#ast-pink"/></svg>
+        <svg class="orn hide-sm" style="width:30px;height:30px;left:3%;top:130px" aria-hidden="true"><use href="#m-spark"/></svg>
         <div class="container">
-            <div class="d-flex justify-content-center mb-4">
+            <div class="d-flex justify-content-center mb-4" data-aos="fade-down">
                 <span class="proker-tag">Program Kerja</span>
             </div>
 
-            <div class="proker-title-wrapper">
+            <div class="proker-title-wrapper" data-aos="fade-up">
                 <h1 class="proker-title">
                     PROGRAM KERJA <span class="highlight-pink">&</span>
                 </h1>
@@ -22,7 +24,7 @@
             <div class="proker-cards">
                 <div class="row g-4">
                     @forelse($programs as $program)
-                    <div class="col-lg-4 col-md-6 col-12">
+                    <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 120 }}">
                         <a href="{{ route('programs.show', $program) }}" class="text-decoration-none">
                             <div class="proker-card">
                                 <div class="proker-card-image">

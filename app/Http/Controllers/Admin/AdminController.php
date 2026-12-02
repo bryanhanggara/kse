@@ -62,9 +62,4 @@ class AdminController extends Controller
     {
         return view('admin.dokumen');
     }
-
-    public function criticare()
-    {
-        return view('admin.criticare');
-    }
 }

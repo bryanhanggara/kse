@@ -88,9 +88,6 @@
                 <a href="{{ route('admin.dokumen.index') }}" class="nav-link @if(str_starts_with(Route::currentRouteName() ?? '', 'admin.dokumen')) active @endif">
                     <span>📁</span> Dokumen
                 </a>
-                <a href="{{ route('admin.criticare.index') }}" class="nav-link @if(str_starts_with(Route::currentRouteName() ?? '', 'admin.criticare')) active @endif">
-                    <span>💬</span> Criticare
-                </a>
             </nav>
         </aside>
         <main class="admin-main">

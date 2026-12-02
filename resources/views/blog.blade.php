@@ -4,15 +4,17 @@
 
 @section('content')
     <!-- Blog & News Section -->
-    <section class="news-section">
+    <section class="news-section deco">
+        <svg class="orn o-soft" style="width:120px;height:120px;right:-34px;top:40px;transform:rotate(14deg)" aria-hidden="true"><use href="#ast-pink"/></svg>
+        <svg class="orn hide-sm" style="width:30px;height:30px;left:3%;top:130px" aria-hidden="true"><use href="#m-spark"/></svg>
         <div class="container">
-            <div class="d-flex justify-content-center mb-4">
+            <div class="d-flex justify-content-center mb-4" data-aos="fade-down">
                 <span class="news-tag">Informasi</span>
             </div>
 
-            <div class="news-title-wrapper">
+            <div class="news-title-wrapper" data-aos="fade-up">
                 <h1 class="news-title">
-                    BLOG <span class="highlight-orange">&</span>
+                    BLOG <span class="highlight-pink">&</span>
                 </h1>
                 <h2 class="news-subtitle">
                     NEWS
@@ -22,7 +24,7 @@
             <div class="news-cards">
                 <div class="row g-4">
                     @forelse($blogs as $blog)
-                    <div class="col-lg-4 col-md-6 col-12">
+                    <div class="col-lg-4 col-md-6 col-12" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 120 }}">
                         <a href="{{ route('blog.show', $blog) }}" class="text-decoration-none">
                             <div class="news-card">
                                 <div class="news-card-image">

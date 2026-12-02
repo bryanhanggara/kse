@@ -2,10 +2,9 @@
 
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\BlogController as AdminBlogController;
-use App\Http\Controllers\Admin\CriticareController as AdminCriticareController;
 use App\Http\Controllers\Admin\DokumenController as AdminDokumenController;
 use App\Http\Controllers\Admin\ProgramController as AdminProgramController;
-use App\Http\Controllers\CriticareController;
+use App\Http\Controllers\ComdevController;
 use App\Http\Controllers\LandingController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,8 +26,6 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::resource('program', AdminProgramController::class)->except(['show'])->names('program');
         Route::resource('blog', AdminBlogController::class)->except(['show'])->names('blog');
         Route::resource('dokumen', AdminDokumenController::class)->except(['show'])->names('dokumen');
-        Route::get('criticare', [AdminCriticareController::class, 'index'])->name('criticare.index');
-        Route::get('criticare/{criticare}', [AdminCriticareController::class, 'show'])->name('criticare.show');
     });
 });
 
@@ -42,10 +39,7 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 Route::get('/about', [LandingController::class, 'about'])->name('about');
 Route::get('/programs', [LandingController::class, 'programs'])->name('programs');
 Route::get('/programs/{program}', [LandingController::class, 'programDetail'])->name('programs.show');
+Route::get('/comdev/{slug}', [ComdevController::class, 'show'])->name('comdev.show');
 Route::get('/blog', [LandingController::class, 'blog'])->name('blog');
 Route::get('/blog/{blog}', [LandingController::class, 'blogDetail'])->name('blog.show');
 Route::get('/dokumen', [LandingController::class, 'dokumen'])->name('dokumen');
-Route::get('/absen-kegiatan', [LandingController::class, 'absen'])->name('absen');
-Route::get('/forum', [LandingController::class, 'forum'])->name('forum');
-Route::get('/criticare', [LandingController::class, 'criticare'])->name('criticare');
-Route::post('/criticare', [CriticareController::class, 'store'])->name('criticare.store');
