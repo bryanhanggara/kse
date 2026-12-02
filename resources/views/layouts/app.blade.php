@@ -31,8 +31,10 @@
     <script>
         (function () {
             try {
-                // Aktifkan preloader tirai di setiap pemuatan & pergantian halaman
-                document.documentElement.classList.add('snp-active', 'snp-lock');
+                // Aktifkan preloader sekali per sesi (per tab) agar navigasi antar halaman tetap instan
+                if (!sessionStorage.getItem('snp-preloader-seen')) {
+                    document.documentElement.classList.add('snp-active', 'snp-lock');
+                }
                 // Pengaman bila script preloader gagal dimuat
                 setTimeout(function () {
                     if (!window.snpPreloaderReady) document.documentElement.classList.remove('snp-active', 'snp-lock');

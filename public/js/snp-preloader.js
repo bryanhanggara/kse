@@ -21,7 +21,8 @@
     return;
   }
 
-  // Aktif pada setiap pemuatan & pergantian halaman
+  // Simpan status agar preloader hanya tampil sekali per sesi
+  try { sessionStorage.setItem('snp-preloader-seen', '1'); } catch (e) {}
   var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   var MIN_VISIBLE = reduce ? 400 : 900;  // ms minimum agar logo dan progres tampil elegan tanpa memperlambat
