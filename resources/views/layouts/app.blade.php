@@ -13,15 +13,21 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+    @php
+        $assetVer = function (string $rel): string {
+            $p = public_path($rel);
+            return file_exists($p) ? (string) filemtime($p) : '20261203';
+        };
+    @endphp
     <link rel="stylesheet"
-        href="{{ asset('css/pkse-theme.css') }}?v={{ filemtime(public_path('css/pkse-theme.css')) }}">
+        href="{{ asset('css/pkse-theme.css') }}?v={{ $assetVer('css/pkse-theme.css') }}">
     <link rel="stylesheet"
-        href="{{ asset('css/pkse-comdev.css') }}?v={{ filemtime(public_path('css/pkse-comdev.css')) }}">
+        href="{{ asset('css/pkse-comdev.css') }}?v={{ $assetVer('css/pkse-comdev.css') }}">
     <!-- AOS (Animate On Scroll) -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
     <!-- Preloader Kabinet Suluh Nusa (sekali per sesi) -->
     <link rel="stylesheet"
-        href="{{ asset('css/snp-preloader.css') }}?v={{ filemtime(public_path('css/snp-preloader.css')) }}">
+        href="{{ asset('css/snp-preloader.css') }}?v={{ $assetVer('css/snp-preloader.css') }}">
     <script>
         (function () {
             try {
@@ -36,7 +42,7 @@
             } catch (e) { }
         })();
     </script>
-    <script src="{{ asset('js/snp-preloader.js') }}?v={{ filemtime(public_path('js/snp-preloader.js')) }}" defer></script>
+    <script src="{{ asset('js/snp-preloader.js') }}?v={{ $assetVer('js/snp-preloader.js') }}" defer></script>
     @yield('styles')
 </head>
 
